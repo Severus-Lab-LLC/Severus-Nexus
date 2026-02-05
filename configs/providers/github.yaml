@@ -1,0 +1,154 @@
+name: github
+baseUrl: https://api.github.com
+auth:
+  type: bearer
+  # Token will be provided via credentials
+
+headers:
+  Accept: application/vnd.github.v3+json
+
+rateLimit:
+  maxRequests: 5000
+  windowMs: 3600000  # 1 hour
+
+retry:
+  maxRetries: 3
+  retryDelay: 1000
+  exponentialBackoff: true
+
+endpoints:
+  # Repository endpoints
+  get_repo:
+    method: GET
+    path: /repos/{owner}/{repo}
+    pathParams:
+      - owner
+      - repo
+    description: Get a repository
+  
+  list_user_repos:
+    method: GET
+    path: /users/{username}/repos
+    pathParams:
+      - username
+    queryParams:
+      - type
+      - sort
+      - direction
+      - per_page
+      - page
+    description: List repositories for a user
+  
+  create_repo:
+    method: POST
+    path: /user/repos
+    bodyParams:
+      - name
+      - description
+      - private
+      - auto_init
+    description: Create a repository
+  
+  # Issue endpoints
+  list_issues:
+    method: GET
+    path: /repos/{owner}/{repo}/issues
+    pathParams:
+      - owner
+      - repo
+    queryParams:
+      - state
+      - labels
+      - sort
+      - direction
+      - per_page
+      - page
+    description: List issues for a repository
+  
+  create_issue:
+    method: POST
+    path: /repos/{owner}/{repo}/issues
+    pathParams:
+      - owner
+      - repo
+    bodyParams:
+      - title
+      - body
+      - labels
+      - assignees
+    description: Create an issue
+  
+  update_issue:
+    method: PATCH
+    path: /repos/{owner}/{repo}/issues/{issue_number}
+    pathParams:
+      - owner
+      - repo
+      - issue_number
+    bodyParams:
+      - title
+      - body
+      - state
+      - labels
+    description: Update an issue
+  
+  # Pull Request endpoints
+  list_pull_requests:
+    method: GET
+    path: /repos/{owner}/{repo}/pulls
+    pathParams:
+      - owner
+      - repo
+    queryParams:
+      - state
+      - sort
+      - direction
+      - per_page
+      - page
+    description: List pull requests
+  
+  create_pull_request:
+    method: POST
+    path: /repos/{owner}/{repo}/pulls
+    pathParams:
+      - owner
+      - repo
+    bodyParams:
+      - title
+      - head
+      - base
+      - body
+      - draft
+    description: Create a pull request
+  
+  # Commit endpoints
+  list_commits:
+    method: GET
+    path: /repos/{owner}/{repo}/commits
+    pathParams:
+      - owner
+      - repo
+    queryParams:
+      - sha
+      - path
+      - per_page
+      - page
+    description: List commits
+  
+  # Gist endpoints
+  list_gists:
+    method: GET
+    path: /gists
+    queryParams:
+      - per_page
+      - page
+    description: List gists for authenticated user
+  
+  create_gist:
+    method: POST
+    path: /gists
+    bodyParams:
+      - description
+      - public
+      - files
+    description: Create a gist

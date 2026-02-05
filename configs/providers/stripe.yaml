@@ -1,0 +1,148 @@
+name: stripe
+baseUrl: https://api.stripe.com/v1
+auth:
+  type: bearer
+  # Token will be provided via credentials
+version: '2023-10-16'
+
+rateLimit:
+  maxRequests: 100
+  windowMs: 1000
+
+retry:
+  maxRetries: 3
+  retryDelay: 1000
+  exponentialBackoff: true
+
+endpoints:
+  # Customer endpoints
+  create_customer:
+    method: POST
+    path: /customers
+    bodyParams:
+      - email
+      - name
+      - description
+      - phone
+      - metadata
+    description: Create a new customer
+  
+  get_customer:
+    method: GET
+    path: /customers/{id}
+    pathParams:
+      - id
+    description: Retrieve a customer
+  
+  update_customer:
+    method: POST
+    path: /customers/{id}
+    pathParams:
+      - id
+    bodyParams:
+      - email
+      - name
+      - description
+      - phone
+      - metadata
+    description: Update a customer
+  
+  delete_customer:
+    method: DELETE
+    path: /customers/{id}
+    pathParams:
+      - id
+    description: Delete a customer
+  
+  list_customers:
+    method: GET
+    path: /customers
+    queryParams:
+      - limit
+      - starting_after
+      - ending_before
+      - email
+    description: List all customers
+  
+  # Charge endpoints
+  create_charge:
+    method: POST
+    path: /charges
+    bodyParams:
+      - amount
+      - currency
+      - customer
+      - source
+      - description
+      - metadata
+    description: Create a charge
+  
+  get_charge:
+    method: GET
+    path: /charges/{id}
+    pathParams:
+      - id
+    description: Retrieve a charge
+  
+  list_charges:
+    method: GET
+    path: /charges
+    queryParams:
+      - limit
+      - customer
+      - created
+    description: List all charges
+  
+  # Payment Intent endpoints
+  create_payment_intent:
+    method: POST
+    path: /payment_intents
+    bodyParams:
+      - amount
+      - currency
+      - customer
+      - payment_method
+      - description
+      - metadata
+    description: Create a payment intent
+  
+  get_payment_intent:
+    method: GET
+    path: /payment_intents/{id}
+    pathParams:
+      - id
+    description: Retrieve a payment intent
+  
+  confirm_payment_intent:
+    method: POST
+    path: /payment_intents/{id}/confirm
+    pathParams:
+      - id
+    bodyParams:
+      - payment_method
+    description: Confirm a payment intent
+  
+  # Subscription endpoints
+  create_subscription:
+    method: POST
+    path: /subscriptions
+    bodyParams:
+      - customer
+      - items
+      - trial_period_days
+      - metadata
+    description: Create a subscription
+  
+  get_subscription:
+    method: GET
+    path: /subscriptions/{id}
+    pathParams:
+      - id
+    description: Retrieve a subscription
+  
+  cancel_subscription:
+    method: DELETE
+    path: /subscriptions/{id}
+    pathParams:
+      - id
+    description: Cancel a subscription

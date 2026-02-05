@@ -1,0 +1,29 @@
+# Source (only dist is published)
+src/
+tsconfig.json
+*.ts
+!*.d.ts
+
+# Examples and config (not part of the package)
+configs/
+.env
+.env.example
+.api-gateway-registry.json
+
+# Development
+node_modules/
+.git/
+.github/
+*.log
+.DS_Store
+.idea/
+.vscode/
+coverage/
+*.test.ts
+*.spec.ts
+
+# Docs that stay in repo only (README and CHANGELOG are in "files")
+GETTING_STARTED.md
+HOW_IT_WORKS.md
+PROJECT_OVERVIEW.md
+CLI_REFERENCE.md

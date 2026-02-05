@@ -1,0 +1,98 @@
+name: slack
+baseUrl: https://slack.com/api
+auth:
+  type: bearer
+  # Token will be provided via credentials
+
+rateLimit:
+  maxRequests: 20
+  windowMs: 60000
+
+retry:
+  maxRetries: 2
+  retryDelay: 2000
+  exponentialBackoff: true
+
+endpoints:
+  # Chat endpoints
+  post_message:
+    method: POST
+    path: /chat.postMessage
+    bodyParams:
+      - channel
+      - text
+      - blocks
+      - thread_ts
+      - attachments
+    description: Post a message to a channel
+  
+  update_message:
+    method: POST
+    path: /chat.update
+    bodyParams:
+      - channel
+      - ts
+      - text
+      - blocks
+    description: Update an existing message
+  
+  delete_message:
+    method: POST
+    path: /chat.delete
+    bodyParams:
+      - channel
+      - ts
+    description: Delete a message
+  
+  # Channel endpoints
+  list_channels:
+    method: GET
+    path: /conversations.list
+    queryParams:
+      - types
+      - limit
+      - cursor
+    description: List all channels
+  
+  create_channel:
+    method: POST
+    path: /conversations.create
+    bodyParams:
+      - name
+      - is_private
+    description: Create a channel
+  
+  join_channel:
+    method: POST
+    path: /conversations.join
+    bodyParams:
+      - channel
+    description: Join a channel
+  
+  # User endpoints
+  get_user_info:
+    method: GET
+    path: /users.info
+    queryParams:
+      - user
+    description: Get user information
+  
+  list_users:
+    method: GET
+    path: /users.list
+    queryParams:
+      - limit
+      - cursor
+    description: List all users
+  
+  # File endpoints
+  upload_file:
+    method: POST
+    path: /files.upload
+    bodyParams:
+      - channels
+      - file
+      - filename
+      - title
+      - initial_comment
+    description: Upload a file
